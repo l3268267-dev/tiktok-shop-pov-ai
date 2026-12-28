@@ -1,0 +1,30 @@
+name: Extrair arquivos do projeto
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Extrair arquivos
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip
+          unzip -o tiktok-shop-pov-ai-projeto-inicial.zip -d /tmp/projeto
+          cp -R /tmp/projeto/tiktok-shop-pov-ai/. .
+          rm -f tiktok-shop-pov-ai-projeto-inicial.zip
+
+      - name: Salvar arquivos
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Adicionar arquivos do projeto" || true
+          git push
